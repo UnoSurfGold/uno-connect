@@ -1,0 +1,18 @@
+{
+  "name": "uno-connect-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro Starlight docs site for @nostr-uno/connect",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.30.3",
+    "astro": "^5.0.5",
+    "sharp": "^0.33.5"
+  }
+}
