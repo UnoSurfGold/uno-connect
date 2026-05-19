@@ -1,0 +1,15 @@
+{
+  "name": "@nostr-uno/connect-vue",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vue adapter for @nostr-uno/connect (Phase B3 placeholder)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UnoSurfGold/uno-connect.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

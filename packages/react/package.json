@@ -1,0 +1,15 @@
+{
+  "name": "@nostr-uno/connect-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React adapter for @nostr-uno/connect (Phase B2 placeholder)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UnoSurfGold/uno-connect.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

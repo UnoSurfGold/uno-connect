@@ -1,0 +1,15 @@
+{
+  "name": "@nostr-uno/connect-svelte",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Svelte adapter for @nostr-uno/connect (Phase B1 placeholder)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UnoSurfGold/uno-connect.git",
+    "directory": "packages/svelte"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

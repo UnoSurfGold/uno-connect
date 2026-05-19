@@ -1,0 +1,15 @@
+{
+  "name": "@nostr-uno/connect-nip07-shim",
+  "version": "0.0.0",
+  "private": true,
+  "description": "window.nostr (NIP-07) compatibility shim for @nostr-uno/connect (Phase B3 placeholder)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UnoSurfGold/uno-connect.git",
+    "directory": "packages/nip07-shim"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
