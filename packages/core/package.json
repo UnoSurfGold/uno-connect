@@ -1,0 +1,123 @@
+{
+  "name": "@nostr-uno/connect",
+  "version": "0.1.0",
+  "description": "Drop-in NIP-46 client SDK with identity-aware UX. Sign in with Uno.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./modal": {
+      "types": "./dist/modal.d.ts",
+      "import": "./dist/modal.js",
+      "require": "./dist/modal.cjs"
+    },
+    "./permissions": {
+      "types": "./dist/permissions.d.ts",
+      "import": "./dist/permissions.js",
+      "require": "./dist/permissions.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "nostr",
+    "nip46",
+    "nip-46",
+    "signer",
+    "remote-signer",
+    "nostr-connect",
+    "uno",
+    "bunker",
+    "auth"
+  ],
+  "homepage": "https://github.com/UnoSurfGold/uno-connect#readme",
+  "bugs": "https://github.com/UnoSurfGold/uno-connect/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UnoSurfGold/uno-connect.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "author": "Nostr Uno contributors",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "size": "size-limit",
+    "clean": "rm -rf dist .turbo"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.6.1",
+    "applesauce-core": "^6.0.0",
+    "applesauce-signers": "^6.0.1",
+    "nostr-tools": "^2.10.4",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@size-limit/preset-small-lib": "^11.1.6",
+    "@types/node": "^22.10.2",
+    "@vitest/coverage-v8": "^2.1.8",
+    "happy-dom": "^15.11.7",
+    "size-limit": "^11.1.6",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "size-limit": [
+    {
+      "name": "core (ESM, gzipped, excluding shared Nostr deps)",
+      "path": "dist/index.js",
+      "limit": "30 KB",
+      "gzip": true,
+      "ignore": [
+        "applesauce-signers",
+        "applesauce-core",
+        "nostr-tools",
+        "rxjs",
+        "@noble/hashes",
+        "@noble/secp256k1",
+        "@noble/curves",
+        "@scure/base"
+      ]
+    },
+    {
+      "name": "modal (ESM, gzipped, includes QR + web component)",
+      "path": "dist/modal.js",
+      "limit": "10 KB",
+      "gzip": true,
+      "ignore": [
+        "applesauce-signers",
+        "applesauce-core",
+        "nostr-tools",
+        "rxjs",
+        "@noble/hashes",
+        "@noble/secp256k1",
+        "@noble/curves",
+        "@scure/base"
+      ]
+    },
+    {
+      "name": "full (ESM, gzipped, all deps bundled)",
+      "path": "dist/index.js",
+      "limit": "150 KB",
+      "gzip": true
+    }
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
