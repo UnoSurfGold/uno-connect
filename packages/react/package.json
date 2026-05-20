@@ -1,14 +1,100 @@
 {
   "name": "@nostr-uno/connect-react",
-  "version": "0.0.0",
-  "private": true,
-  "description": "React adapter for @nostr-uno/connect (Phase B2 placeholder)",
-  "license": "MIT",
+  "version": "0.1.0",
+  "description": "React adapter for @nostr-uno/connect. Drop-in <UnoConnectButton>, <UnoConnectProvider>, and useUnoConnect() hook.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "nostr",
+    "nip46",
+    "nip-46",
+    "signer",
+    "nostr-connect",
+    "uno",
+    "react",
+    "react-hook",
+    "ssr",
+    "nextjs"
+  ],
+  "homepage": "https://github.com/UnoSurfGold/uno-connect#readme",
+  "bugs": "https://github.com/UnoSurfGold/uno-connect/issues",
   "repository": {
     "type": "git",
     "url": "https://github.com/UnoSurfGold/uno-connect.git",
     "directory": "packages/react"
   },
+  "license": "MIT",
+  "author": "Nostr Uno contributors",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "size": "size-limit",
+    "clean": "rm -rf dist .turbo"
+  },
+  "peerDependencies": {
+    "@nostr-uno/connect": "workspace:^",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@nostr-uno/connect": "workspace:*",
+    "@size-limit/preset-small-lib": "^11.1.6",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.1",
+    "@vitest/coverage-v8": "^2.1.8",
+    "happy-dom": "^15.11.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "size-limit": "^11.1.6",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "size-limit": [
+    {
+      "name": "react adapter (ESM, gzipped, excluding peer deps)",
+      "path": "dist/index.js",
+      "limit": "8 KB",
+      "gzip": true,
+      "ignore": [
+        "react",
+        "react-dom",
+        "@nostr-uno/connect",
+        "applesauce-signers",
+        "applesauce-core",
+        "nostr-tools",
+        "rxjs",
+        "@noble/hashes",
+        "@noble/secp256k1",
+        "@noble/curves",
+        "@scure/base"
+      ]
+    }
+  ],
   "publishConfig": {
     "access": "public"
   }
