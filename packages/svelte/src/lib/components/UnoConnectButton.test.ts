@@ -14,8 +14,8 @@ import {
 let fake: FakeUnoConnect;
 
 vi.mock('@nostr-uno/connect', () => ({
-  UnoConnect: vi.fn((options: { onIdentityChange?: typeof fake.options.onIdentityChange }) => {
-    fake.options.onIdentityChange = options.onIdentityChange;
+  UnoConnect: vi.fn((options: { onIdentityChange?: (id: unknown) => void }) => {
+    fake.options.onIdentityChange = options.onIdentityChange as never;
     return fake;
   }),
   UnoConnectError: class extends Error {},
@@ -23,7 +23,7 @@ vi.mock('@nostr-uno/connect', () => ({
 
 vi.mock('@nostr-uno/connect/modal', () => ({
   openConnectModal: vi.fn(async () => {
-    fake.options.onIdentityChange?.(sampleIdentity);
+    fake._emit(sampleIdentity);
     return sampleIdentity;
   }),
 }));

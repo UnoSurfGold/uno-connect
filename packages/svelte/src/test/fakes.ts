@@ -16,6 +16,8 @@ export const sampleIdentity: ConnectedIdentity = {
   color: 'oklch(70% 0.18 55)',
 };
 
+type IdentityListener = (id: ConnectedIdentity | null) => void;
+
 export interface FakeUnoConnect {
   connect: ReturnType<typeof vi.fn>;
   disconnect: ReturnType<typeof vi.fn>;
@@ -23,18 +25,30 @@ export interface FakeUnoConnect {
   restoreSession: ReturnType<typeof vi.fn>;
   switchIdentity: ReturnType<typeof vi.fn>;
   buildConnectURI: ReturnType<typeof vi.fn>;
-  options: { onIdentityChange?: (id: ConnectedIdentity | null) => void };
+  addIdentityListener: ReturnType<typeof vi.fn>;
+  options: { onIdentityChange?: IdentityListener };
+  _listeners: Set<IdentityListener>;
+  _emit(id: ConnectedIdentity | null): void;
 }
 
 export function makeFakeUnoConnect(identity: ConnectedIdentity | null = null): FakeUnoConnect {
   const fake: FakeUnoConnect = {
     options: {},
+    _listeners: new Set<IdentityListener>(),
+    _emit(id) {
+      for (const fn of fake._listeners) fn(id);
+      fake.options.onIdentityChange?.(id);
+    },
+    addIdentityListener: vi.fn((fn: IdentityListener) => {
+      fake._listeners.add(fn);
+      return () => fake._listeners.delete(fn);
+    }),
     connect: vi.fn(async () => {
-      fake.options.onIdentityChange?.(sampleIdentity);
+      fake._emit(sampleIdentity);
       return sampleIdentity;
     }),
     disconnect: vi.fn(async () => {
-      fake.options.onIdentityChange?.(null);
+      fake._emit(null);
     }),
     signEvent: vi.fn(async (template: UnsignedNostrEvent) => ({
       id: 'fakeid',
@@ -46,7 +60,7 @@ export function makeFakeUnoConnect(identity: ConnectedIdentity | null = null): F
       sig: 'fakesig',
     })),
     restoreSession: vi.fn(async () => {
-      if (identity) fake.options.onIdentityChange?.(identity);
+      if (identity) fake._emit(identity);
       return identity;
     }),
     switchIdentity: vi.fn(async () => sampleIdentity),

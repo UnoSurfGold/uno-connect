@@ -74,19 +74,16 @@ export function createUnoConnectStore(
 
   const inner = writable<UnoConnectStoreState>(initial);
 
-  // Wrap onIdentityChange so the store always reflects the latest identity.
-  const userOnChange = options.onIdentityChange;
-  const client = new UnoConnect({
-    ...options,
-    onIdentityChange(identity) {
-      inner.update((s) => ({
-        ...s,
-        identity,
-        status: identity ? 'connected' : 'idle',
-        error: identity ? null : s.error,
-      }));
-      userOnChange?.(identity);
-    },
+  // Use the core's identity-listener API so a user-supplied
+  // `onIdentityChange` callback in `options` still fires unaltered.
+  const client = new UnoConnect(options);
+  client.addIdentityListener((identity) => {
+    inner.update((s) => ({
+      ...s,
+      identity,
+      status: identity ? 'connected' : 'idle',
+      error: identity ? null : s.error,
+    }));
   });
 
   async function connect(): Promise<ConnectedIdentity> {
