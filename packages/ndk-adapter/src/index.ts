@@ -17,5 +17,16 @@
  * Compatible with NDK >=2.18 and <4.
  */
 
-// Scaffold placeholder. Real exports land in NDK-002.
-export {};
+export { UnoNDKSigner, type UnoNDKSignerOptions } from './signer.js';
+
+// Convenience re-exports so apps only need a single import for the
+// common cases. Mirrors what the React / Svelte / Vue adapters do.
+export type {
+  ConnectedIdentity,
+  NostrConnectPermission,
+  SignedNostrEvent,
+  UnoConnectOptions,
+  UnsignedNostrEvent,
+  UnoConnectErrorCode,
+} from '@nostr-uno/connect';
+export { UnoConnect, UnoConnectError } from '@nostr-uno/connect';
