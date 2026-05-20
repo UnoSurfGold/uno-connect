@@ -124,11 +124,14 @@ export class UnoNDKSigner implements NDKSigner {
    * Synchronous pubkey accessor. Mirrors `NDKNip07Signer.pubkey` — throws
    * `"Not ready"` when the signer hasn't completed pairing yet. NDK uses
    * this from `event.author` / `event.sign()` codepaths that can't await.
+   *
+   * Reads from the locally cached `_user` (kept in sync by the identity
+   * listener) rather than `uno.getPublicKey()` so tests and call sites
+   * see a consistent answer even when the wrapped client is stubbed.
    */
   get pubkey(): string {
-    const pk = this.uno.getPublicKey();
-    if (!pk) throw new Error('Not ready');
-    return pk;
+    if (!this._user) throw new Error('Not ready');
+    return this._user.pubkey;
   }
 
   /** Synchronous user accessor. Throws if not yet ready. */
@@ -142,13 +145,24 @@ export class UnoNDKSigner implements NDKSigner {
   /**
    * Block until paired with the user's signer. Returns the connected
    * NDKUser. Safe to call multiple times — subsequent calls return the
-   * cached user immediately.
+   * cached user immediately. Concurrent callers share the same in-flight
+   * pairing promise.
    */
   async blockUntilReady(): Promise<NDKUser> {
     if (this._user) return this._user;
-    const identity = await this.uno.connect();
-    this._user = this.toUser(identity.pubkey);
-    return this._user;
+    if (!this._userPromise) {
+      this._userPromise = (async () => {
+        const identity = await this.uno.connect();
+        // The identity listener may have already populated _user
+        // synchronously inside connect(); reuse it so concurrent
+        // callers all get the same NDKUser instance.
+        if (!this._user) {
+          this._user = this.toUser(identity.pubkey);
+        }
+        return this._user;
+      })();
+    }
+    return this._userPromise;
   }
 
   /**
@@ -157,10 +171,7 @@ export class UnoNDKSigner implements NDKSigner {
    */
   async user(): Promise<NDKUser> {
     if (this._user) return this._user;
-    if (!this._userPromise) {
-      this._userPromise = this.blockUntilReady();
-    }
-    return this._userPromise;
+    return this.blockUntilReady();
   }
 
   // ---------- NDKSigner: signing ----------
