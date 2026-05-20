@@ -21,6 +21,7 @@
 export { UnoConnectProvider, type UnoConnectProviderProps } from './UnoConnectProvider.js';
 export { useUnoConnect } from './useUnoConnect.js';
 export { UnoConnectContext, type UnoConnectContextValue } from './context.js';
+export { UnoConnectButton, type UnoConnectButtonProps } from './UnoConnectButton.js';
 
 // Re-export commonly used types from core so apps don't need a second import.
 export type {
