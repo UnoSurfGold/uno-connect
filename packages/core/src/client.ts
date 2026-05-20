@@ -55,6 +55,7 @@ export class UnoConnect {
   private signer: NostrConnectSigner | null = null;
   private clientPrivateKeyHex: string | null = null;
   private currentIdentity: ConnectedIdentity | null = null;
+  private identityListeners: Set<(id: ConnectedIdentity | null) => void> = new Set();
 
   constructor(options: UnoConnectOptions) {
     if (!options.appName || typeof options.appName !== 'string') {
@@ -66,6 +67,41 @@ export class UnoConnect {
       connectTimeoutMs: options.connectTimeoutMs ?? DEFAULT_CONNECT_TIMEOUT_MS,
     };
     this.storage = options.storage ?? localStorageAdapter;
+  }
+
+  /**
+   * Subscribe to identity changes. Fires whenever the connected identity
+   * changes (connect / disconnect / switch / restore). Returns an
+   * unsubscribe function.
+   *
+   * Use this from framework adapters (React / Svelte / Vue) so multiple
+   * subscribers can coexist without contending for the single
+   * `onIdentityChange` constructor option.
+   *
+   * @example
+   * ```ts
+   * const off = uno.addIdentityListener((identity) => updateUI(identity));
+   * // later
+   * off();
+   * ```
+   */
+  addIdentityListener(fn: (id: ConnectedIdentity | null) => void): () => void {
+    this.identityListeners.add(fn);
+    return () => {
+      this.identityListeners.delete(fn);
+    };
+  }
+
+  /** Internal: notify all subscribers + the legacy onIdentityChange option. */
+  private notifyIdentityChange(identity: ConnectedIdentity | null): void {
+    for (const fn of this.identityListeners) {
+      try {
+        fn(identity);
+      } catch {
+        /* never let one bad listener break the others */
+      }
+    }
+    this.options.onIdentityChange?.(identity);
   }
 
   /** Is the SDK currently connected to a signer? */
@@ -166,7 +202,7 @@ export class UnoConnect {
     this.clientPrivateKeyHex = null;
     this.currentIdentity = null;
     await clearSession(this.storage, this.options.appName);
-    this.options.onIdentityChange?.(null);
+    this.notifyIdentityChange(null);
   }
 
   /**
@@ -217,7 +253,7 @@ export class UnoConnect {
       } catch {
         /* ignore */
       }
-      this.options.onIdentityChange?.(null);
+      this.notifyIdentityChange(null);
       return null;
     }
 
@@ -228,7 +264,7 @@ export class UnoConnect {
       npub: nip19.npubEncode(session.userPubkey),
       ...(session.identity ?? {}),
     };
-    this.options.onIdentityChange?.(this.currentIdentity);
+    this.notifyIdentityChange(this.currentIdentity);
     return this.currentIdentity;
   }
 
@@ -347,7 +383,7 @@ export class UnoConnect {
       createdAt: Date.now(),
     });
 
-    this.options.onIdentityChange?.(identity);
+    this.notifyIdentityChange(identity);
     return identity;
   }
 
