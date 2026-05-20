@@ -1,14 +1,91 @@
 {
   "name": "@nostr-uno/connect-ndk",
   "version": "0.0.0",
-  "private": true,
-  "description": "Optional NDK 2.x bridge for @nostr-uno/connect (Phase B placeholder)",
-  "license": "MIT",
+  "description": "NDK signer adapter for @nostr-uno/connect. Plug Uno into any NDK app: ndk.signer = new UnoNDKSigner(opts).",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "nostr",
+    "nip46",
+    "nip-46",
+    "signer",
+    "nostr-connect",
+    "uno",
+    "ndk",
+    "ndk-signer",
+    "bunker"
+  ],
+  "homepage": "https://github.com/UnoSurfGold/uno-connect/tree/main/packages/ndk-adapter#readme",
+  "bugs": "https://github.com/UnoSurfGold/uno-connect/issues",
   "repository": {
     "type": "git",
     "url": "https://github.com/UnoSurfGold/uno-connect.git",
     "directory": "packages/ndk-adapter"
   },
+  "license": "MIT",
+  "author": "Nostr Uno contributors",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "size": "size-limit",
+    "clean": "rm -rf dist .turbo"
+  },
+  "peerDependencies": {
+    "@nostr-dev-kit/ndk": ">=2.18.0 <4"
+  },
+  "dependencies": {
+    "@nostr-uno/connect": "workspace:*"
+  },
+  "devDependencies": {
+    "@nostr-dev-kit/ndk": "^3.0.3",
+    "@size-limit/preset-small-lib": "^11.1.6",
+    "@vitest/coverage-v8": "^2.1.8",
+    "happy-dom": "^15.11.7",
+    "size-limit": "^11.1.6",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "size-limit": [
+    {
+      "name": "ndk adapter (ESM, gzipped, NDK + core external)",
+      "path": "dist/index.js",
+      "limit": "4 KB",
+      "gzip": true,
+      "ignore": [
+        "@nostr-dev-kit/ndk",
+        "@nostr-uno/connect",
+        "applesauce-signers",
+        "applesauce-core",
+        "nostr-tools",
+        "rxjs",
+        "@noble/hashes",
+        "@noble/secp256k1",
+        "@noble/curves",
+        "@scure/base"
+      ]
+    }
+  ],
   "publishConfig": {
     "access": "public"
   }

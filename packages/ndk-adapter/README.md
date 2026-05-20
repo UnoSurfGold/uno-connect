@@ -1,5 +1,6 @@
 # @nostr-uno/connect-ndk
 
-> Phase B placeholder. Optional NDK 2.x bridge that wraps `@nostr-uno/connect` as an `NDKSigner`.
+> NDK signer adapter for [`@nostr-uno/connect`](../core). Plug Uno into any
+> existing NDK app: `ndk.signer = new UnoNDKSigner({ appName: 'My App' })`.
 
-Coming soon: NDK users can do `ndk.signer = new UnoNDKSigner(uno)` to plug the SDK into existing NDK apps.
+Full quickstart and API docs land in `R-SDK-NDK-005`.
