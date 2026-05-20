@@ -187,6 +187,85 @@ export class UnoConnect {
   }
 
   /**
+   * NIP-04 encrypt via the remote signer. Used by the NIP-07 shim and
+   * any apps that want raw DM ciphertexts.
+   */
+  async nip04Encrypt(pubkey: string, plaintext: string): Promise<string> {
+    const signer = this.ensureConnectedSigner();
+    try {
+      return await signer.nip04Encrypt(pubkey, plaintext);
+    } catch (err) {
+      throw new UnoConnectError(
+        'sign_rejected',
+        err instanceof Error ? err.message : 'nip04 encrypt rejected',
+        err,
+      );
+    }
+  }
+
+  /** NIP-04 decrypt via the remote signer. */
+  async nip04Decrypt(pubkey: string, ciphertext: string): Promise<string> {
+    const signer = this.ensureConnectedSigner();
+    try {
+      return await signer.nip04Decrypt(pubkey, ciphertext);
+    } catch (err) {
+      throw new UnoConnectError(
+        'sign_rejected',
+        err instanceof Error ? err.message : 'nip04 decrypt rejected',
+        err,
+      );
+    }
+  }
+
+  /** NIP-44 encrypt via the remote signer. */
+  async nip44Encrypt(pubkey: string, plaintext: string): Promise<string> {
+    const signer = this.ensureConnectedSigner();
+    try {
+      return await signer.nip44Encrypt(pubkey, plaintext);
+    } catch (err) {
+      throw new UnoConnectError(
+        'sign_rejected',
+        err instanceof Error ? err.message : 'nip44 encrypt rejected',
+        err,
+      );
+    }
+  }
+
+  /** NIP-44 decrypt via the remote signer. */
+  async nip44Decrypt(pubkey: string, ciphertext: string): Promise<string> {
+    const signer = this.ensureConnectedSigner();
+    try {
+      return await signer.nip44Decrypt(pubkey, ciphertext);
+    } catch (err) {
+      throw new UnoConnectError(
+        'sign_rejected',
+        err instanceof Error ? err.message : 'nip44 decrypt rejected',
+        err,
+      );
+    }
+  }
+
+  /**
+   * Return the relay set the SDK is using to talk to the signer. NIP-07
+   * shape: `{ [url]: { read, write } }`. We mark every relay as both
+   * read and write since the signer transport uses bidirectional channels.
+   */
+  getRelays(): Record<string, { read: boolean; write: boolean }> {
+    const out: Record<string, { read: boolean; write: boolean }> = {};
+    for (const url of this.options.relays) {
+      out[url] = { read: true, write: true };
+    }
+    return out;
+  }
+
+  private ensureConnectedSigner(): NostrConnectSigner {
+    if (!this.signer || !this.currentIdentity) {
+      throw new UnoConnectError('not_connected', 'Call connect() before signer methods');
+    }
+    return this.signer;
+  }
+
+  /**
    * Disconnect and clear local session state. Best-effort — relay errors
    * are swallowed so we always return to a clean state locally.
    */

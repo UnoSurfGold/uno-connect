@@ -1,14 +1,85 @@
 {
   "name": "@nostr-uno/connect-nip07-shim",
-  "version": "0.0.0",
-  "private": true,
-  "description": "window.nostr (NIP-07) compatibility shim for @nostr-uno/connect (Phase B3 placeholder)",
-  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Drop-in window.nostr (NIP-07) shim that routes any legacy Nostr web app through @nostr-uno/connect.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "nostr",
+    "nip07",
+    "nip-07",
+    "nip46",
+    "window.nostr",
+    "shim",
+    "uno",
+    "signer"
+  ],
+  "homepage": "https://github.com/UnoSurfGold/uno-connect/tree/main/packages/nip07-shim#readme",
+  "bugs": "https://github.com/UnoSurfGold/uno-connect/issues",
   "repository": {
     "type": "git",
     "url": "https://github.com/UnoSurfGold/uno-connect.git",
     "directory": "packages/nip07-shim"
   },
+  "license": "MIT",
+  "author": "Nostr Uno contributors",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "size": "size-limit",
+    "clean": "rm -rf dist .turbo"
+  },
+  "dependencies": {
+    "@nostr-uno/connect": "workspace:*"
+  },
+  "devDependencies": {
+    "@size-limit/preset-small-lib": "^11.1.6",
+    "@vitest/coverage-v8": "^2.1.8",
+    "happy-dom": "^15.11.7",
+    "size-limit": "^11.1.6",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "size-limit": [
+    {
+      "name": "nip07 shim (ESM, gzipped, core external)",
+      "path": "dist/index.js",
+      "limit": "4 KB",
+      "gzip": true,
+      "ignore": [
+        "@nostr-uno/connect",
+        "applesauce-signers",
+        "applesauce-core",
+        "nostr-tools",
+        "rxjs",
+        "@noble/hashes",
+        "@noble/secp256k1",
+        "@noble/curves",
+        "@scure/base"
+      ]
+    }
+  ],
   "publishConfig": {
     "access": "public"
   }
