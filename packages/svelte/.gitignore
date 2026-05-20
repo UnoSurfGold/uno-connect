@@ -1,0 +1,6 @@
+dist/
+coverage/
+.svelte-kit/
+.turbo/
+node_modules/
+*.tsbuildinfo

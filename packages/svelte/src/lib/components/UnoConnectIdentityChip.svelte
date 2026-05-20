@@ -22,8 +22,10 @@
   const label = $derived(
     identity?.name ?? (identity ? `${identity.npub.slice(0, 12)}...` : ''),
   );
+  // First letter of name if present, otherwise the first character after
+  // the `npub1` prefix (so we don't render the literal "1" as an initial).
   const initial = $derived(
-    identity?.name?.[0]?.toUpperCase() ?? identity?.npub?.[4]?.toUpperCase() ?? '?',
+    identity?.name?.[0]?.toUpperCase() ?? identity?.npub?.slice(5, 6)?.toUpperCase() ?? '?',
   );
 </script>
 

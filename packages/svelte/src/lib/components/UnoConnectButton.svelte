@@ -2,13 +2,21 @@
   UnoConnectButton — drop-in "Sign in with Uno" button.
 
   Manages a `UnoConnect` instance internally, opens the pre-styled modal
-  on click, and dispatches `connect`/`disconnect`/`error` events.
+  on click, and invokes Svelte 5 callback props for state transitions.
+
+  ```svelte
+  <UnoConnectButton
+    appName="My App"
+    onConnect={(id) => console.log('signed in as', id.npub)}
+    onDisconnect={() => console.log('signed out')}
+    onError={(err) => console.error(err)}
+  />
+  ```
 -->
 <script lang="ts">
-  import { onMount, onDestroy, createEventDispatcher } from 'svelte';
+  import { onMount } from 'svelte';
   import {
     UnoConnect,
-    UnoConnectError,
     type ConnectedIdentity,
     type NostrConnectPermission,
   } from '@nostr-uno/connect';
@@ -33,7 +41,13 @@
     class?: string;
     /** Inline style override for the button element. */
     style?: string;
-    /** Default button label slot. */
+    /** Fired when pairing completes successfully. */
+    onConnect?: (identity: ConnectedIdentity) => void;
+    /** Fired after `disconnect()` completes. */
+    onDisconnect?: () => void;
+    /** Fired when any internal operation throws. */
+    onError?: (err: Error) => void;
+    /** Default button label snippet. */
     children?: import('svelte').Snippet;
   }
 
@@ -47,14 +61,11 @@
     client,
     class: klass = '',
     style = '',
+    onConnect,
+    onDisconnect,
+    onError,
     children,
   }: Props = $props();
-
-  const dispatch = createEventDispatcher<{
-    connect: ConnectedIdentity;
-    disconnect: void;
-    error: UnoConnectError | Error;
-  }>();
 
   let uno = $state<UnoConnect | null>(null);
   let identity = $state<ConnectedIdentity | null>(null);
@@ -62,7 +73,7 @@
 
   function emitError(err: unknown): void {
     const e = err instanceof Error ? err : new Error(String(err));
-    dispatch('error', e);
+    onError?.(e);
   }
 
   function instantiate(): UnoConnect {
@@ -86,16 +97,9 @@
     void uno
       .restoreSession()
       .then((restored) => {
-        if (restored) dispatch('connect', restored);
+        if (restored) onConnect?.(restored);
       })
       .catch(emitError);
-  });
-
-  onDestroy(() => {
-    // We deliberately do NOT disconnect on destroy: the host page may
-    // navigate away mid-session and the user expects their connection
-    // to survive route changes. Apps wanting cleanup should call
-    // `uno.disconnect()` explicitly.
   });
 
   async function handleClick(): Promise<void> {
@@ -105,7 +109,7 @@
       const { openConnectModal } = await import('@nostr-uno/connect/modal');
       const connected = await openConnectModal(uno);
       identity = connected;
-      dispatch('connect', connected);
+      onConnect?.(connected);
     } catch (err) {
       emitError(err);
     } finally {
@@ -118,7 +122,7 @@
     try {
       await uno.disconnect();
       identity = null;
-      dispatch('disconnect');
+      onDisconnect?.();
     } catch (err) {
       emitError(err);
     }

@@ -8,15 +8,14 @@
   <UnoConnectModal
     bind:open
     appName="My App"
-    on:connect={(e) => console.log(e.detail)}
+    onConnect={(id) => console.log(id)}
   />
   ```
 -->
 <script lang="ts">
-  import { onMount, createEventDispatcher } from 'svelte';
+  import { onMount } from 'svelte';
   import {
     UnoConnect,
-    UnoConnectError,
     type ConnectedIdentity,
     type NostrConnectPermission,
   } from '@nostr-uno/connect';
@@ -36,6 +35,12 @@
     title?: string;
     /** Optional subtitle. */
     subtitle?: string;
+    /** Fired when pairing completes successfully. */
+    onConnect?: (identity: ConnectedIdentity) => void;
+    /** Fired when the user dismisses the modal. */
+    onClose?: () => void;
+    /** Fired when any internal operation throws (other than user cancel). */
+    onError?: (err: Error) => void;
   }
 
   let {
@@ -46,15 +51,10 @@
     permissions,
     relays,
     client,
-    title,
-    subtitle,
+    onConnect,
+    onClose,
+    onError,
   }: Props = $props();
-
-  const dispatch = createEventDispatcher<{
-    connect: ConnectedIdentity;
-    close: void;
-    error: UnoConnectError | Error;
-  }>();
 
   let uno = $state<UnoConnect | null>(null);
   let inflight = false;
@@ -71,15 +71,15 @@
       try {
         const { openConnectModal } = await import('@nostr-uno/connect/modal');
         const id = await openConnectModal(uno!);
-        dispatch('connect', id);
+        onConnect?.(id);
       } catch (err) {
         const e = err instanceof Error ? err : new Error(String(err));
         // The core modal rejects with "Connect modal closed by user" when
-        // the user dismisses. Surface that as `close` rather than `error`.
+        // the user dismisses. Surface that as `onClose` rather than `onError`.
         if (e.message.includes('closed by user')) {
-          dispatch('close');
+          onClose?.();
         } else {
-          dispatch('error', e);
+          onError?.(e);
         }
       } finally {
         inflight = false;
