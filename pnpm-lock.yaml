@@ -30,6 +30,25 @@ importers:
         specifier: ^0.33.5
         version: 0.33.5
 
+  examples/ndk-quickstart:
+    dependencies:
+      '@nostr-dev-kit/ndk':
+        specifier: ^3.0.3
+        version: 3.0.3(nostr-tools@2.23.5(typescript@5.9.3))
+      '@nostr-uno/connect':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@nostr-uno/connect-ndk':
+        specifier: workspace:*
+        version: link:../../packages/ndk-adapter
+    devDependencies:
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vite:
+        specifier: ^5.4.21
+        version: 5.4.21(@types/node@24.12.4)
+
   examples/react-quickstart:
     dependencies:
       '@nostr-uno/connect':

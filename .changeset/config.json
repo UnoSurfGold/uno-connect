@@ -7,5 +7,10 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["docs", "vanilla-quickstart", "uno-connect-vue-quickstart"]
+  "ignore": [
+    "docs",
+    "vanilla-quickstart",
+    "uno-connect-vue-quickstart",
+    "uno-connect-ndk-quickstart"
+  ]
 }
