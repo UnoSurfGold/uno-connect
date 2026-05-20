@@ -18,6 +18,10 @@
  * ```
  */
 
+export { UnoConnectProvider, type UnoConnectProviderProps } from './UnoConnectProvider.js';
+export { useUnoConnect } from './useUnoConnect.js';
+export { UnoConnectContext, type UnoConnectContextValue } from './context.js';
+
 // Re-export commonly used types from core so apps don't need a second import.
 export type {
   ConnectedIdentity,
