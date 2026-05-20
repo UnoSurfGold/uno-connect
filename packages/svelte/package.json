@@ -1,14 +1,90 @@
 {
   "name": "@nostr-uno/connect-svelte",
   "version": "0.0.0",
-  "private": true,
-  "description": "Svelte adapter for @nostr-uno/connect (Phase B1 placeholder)",
+  "description": "Svelte 5 adapter for @nostr-uno/connect. Drop-in NIP-46 sign in for SvelteKit apps.",
   "license": "MIT",
+  "type": "module",
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "nostr",
+    "nip46",
+    "nip-46",
+    "signer",
+    "nostr-connect",
+    "uno",
+    "auth"
+  ],
+  "homepage": "https://github.com/UnoSurfGold/uno-connect#readme",
+  "bugs": "https://github.com/UnoSurfGold/uno-connect/issues",
   "repository": {
     "type": "git",
     "url": "https://github.com/UnoSurfGold/uno-connect.git",
     "directory": "packages/svelte"
   },
+  "scripts": {
+    "build": "svelte-package -i src/lib -o dist && publint",
+    "dev": "svelte-package -i src/lib -o dist --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "lint": "svelte-check --tsconfig ./tsconfig.json",
+    "size": "size-limit",
+    "clean": "rm -rf dist .turbo .svelte-kit"
+  },
+  "peerDependencies": {
+    "@nostr-uno/connect": "workspace:^",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@nostr-uno/connect": "workspace:*",
+    "@size-limit/preset-small-lib": "^11.1.6",
+    "@sveltejs/package": "^2.5.7",
+    "@sveltejs/vite-plugin-svelte": "^4.0.4",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/svelte": "^5.2.7",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.10.2",
+    "@vitest/coverage-v8": "^2.1.8",
+    "happy-dom": "^15.11.7",
+    "publint": "^0.2.12",
+    "size-limit": "^11.1.6",
+    "svelte": "^5.16.0",
+    "svelte-check": "^4.1.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.8"
+  },
+  "size-limit": [
+    {
+      "name": "svelte adapter (ESM, gzipped, excluding core)",
+      "path": "dist/index.js",
+      "limit": "8 KB",
+      "gzip": true,
+      "ignore": [
+        "@nostr-uno/connect",
+        "svelte"
+      ]
+    }
+  ],
   "publishConfig": {
     "access": "public"
   }
