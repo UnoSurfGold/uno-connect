@@ -1,14 +1,91 @@
 {
   "name": "@nostr-uno/connect-vue",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Vue adapter for @nostr-uno/connect (Phase B3 placeholder)",
-  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Vue 3 adapter for @nostr-uno/connect. <UnoConnectButton>, useUnoConnect(), <UnoConnectProvider>.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "nostr",
+    "nip46",
+    "vue",
+    "vue3",
+    "nuxt",
+    "composable",
+    "uno",
+    "signer"
+  ],
+  "homepage": "https://github.com/UnoSurfGold/uno-connect/tree/main/packages/vue#readme",
+  "bugs": "https://github.com/UnoSurfGold/uno-connect/issues",
   "repository": {
     "type": "git",
     "url": "https://github.com/UnoSurfGold/uno-connect.git",
     "directory": "packages/vue"
   },
+  "license": "MIT",
+  "author": "Nostr Uno contributors",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "size": "size-limit",
+    "clean": "rm -rf dist .turbo"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "dependencies": {
+    "@nostr-uno/connect": "workspace:*"
+  },
+  "devDependencies": {
+    "@size-limit/preset-small-lib": "^11.1.6",
+    "@vitest/coverage-v8": "^2.1.8",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^15.11.7",
+    "size-limit": "^11.1.6",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "vue": "^3.4.0"
+  },
+  "size-limit": [
+    {
+      "name": "vue adapter (ESM, gzipped, deps external)",
+      "path": "dist/index.js",
+      "limit": "8 KB",
+      "gzip": true,
+      "ignore": [
+        "vue",
+        "@nostr-uno/connect",
+        "applesauce-signers",
+        "applesauce-core",
+        "nostr-tools",
+        "rxjs",
+        "@noble/hashes",
+        "@noble/secp256k1",
+        "@noble/curves",
+        "@scure/base"
+      ]
+    }
+  ],
   "publishConfig": {
     "access": "public"
   }
